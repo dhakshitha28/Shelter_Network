@@ -339,6 +339,7 @@
             muteBtn.textContent = game.audioManager.settings.muted ? 'AUDIO: OFF' : 'AUDIO: ON';
             if (muteToggle) muteToggle.checked = game.audioManager.settings.muted;
         };
+        game.onMuteChange = syncMuteLabel;
         syncMuteLabel();
 
         if (masterVol) {

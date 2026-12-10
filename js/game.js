@@ -65,6 +65,7 @@
 
             this.onStateChange = typeof options.onStateChange === 'function' ? options.onStateChange : null;
             this.onHudUpdate = typeof options.onHudUpdate === 'function' ? options.onHudUpdate : null;
+            this.onMuteChange = typeof options.onMuteChange === 'function' ? options.onMuteChange : null;
             this.lastCompletionReward = null;
             this.lastFailureReason = '';
             this.introTimer = 0;
@@ -112,13 +113,18 @@
                 unlock();
                 if (event.repeat) return;
 
-                if (event.code === 'Escape') {
+                if (event.code === 'Escape' || event.code === 'KeyP') {
                     if (this.state === this.states.PLAYING || this.state === this.states.PAUSED) {
                         this.togglePause();
                     }
+                } else if ((event.code === 'Space' || event.code === 'Enter') && this.state === this.states.LEVEL_INTRO) {
+                    this.beginActiveGameplay();
                 } else if (event.code === 'KeyM') {
                     if (this.audioManager) {
                         this.audioManager.toggleMute();
+                        if (typeof this.onMuteChange === 'function') {
+                            this.onMuteChange(this.audioManager.settings.muted);
+                        }
                     }
                 } else if (event.code === 'KeyR') {
                     if (
