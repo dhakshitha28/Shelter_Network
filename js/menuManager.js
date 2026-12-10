@@ -319,4 +319,4 @@
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.MENU_SCREENS = MENU_SCREENS;
     global.ShelterNetwork.MenuManager = MenuManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

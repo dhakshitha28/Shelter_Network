@@ -436,4 +436,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.ConnectionManager = ConnectionManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

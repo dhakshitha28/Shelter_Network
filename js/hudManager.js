@@ -345,4 +345,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.HUDManager = HUDManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

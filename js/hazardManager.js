@@ -453,4 +453,4 @@
     global.ShelterNetwork.HAZARD_TYPES = HAZARD_TYPES;
     global.ShelterNetwork.WARNING_LEVELS = WARNING_LEVELS;
     global.ShelterNetwork.HazardManager = HazardManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

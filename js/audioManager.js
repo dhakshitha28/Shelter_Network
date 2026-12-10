@@ -337,4 +337,4 @@
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.AUDIO_ASSET_PATHS = AUDIO_ASSET_PATHS;
     global.ShelterNetwork.AudioManager = AudioManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

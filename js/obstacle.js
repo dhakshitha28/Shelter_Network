@@ -349,4 +349,4 @@
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.OBSTACLE_TYPES = OBSTACLE_TYPES;
     global.ShelterNetwork.Obstacle = Obstacle;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

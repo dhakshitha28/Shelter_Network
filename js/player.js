@@ -466,4 +466,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.Player = Player;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

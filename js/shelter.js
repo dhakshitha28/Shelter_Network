@@ -278,4 +278,4 @@
     global.ShelterNetwork.SHELTER_TYPES = SHELTER_TYPES;
     global.ShelterNetwork.SHELTER_STATUS = SHELTER_STATUS;
     global.ShelterNetwork.Shelter = Shelter;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

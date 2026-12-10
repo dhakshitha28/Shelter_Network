@@ -108,4 +108,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.ObstacleManager = ObstacleManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

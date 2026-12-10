@@ -343,4 +343,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.PathManager = PathManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

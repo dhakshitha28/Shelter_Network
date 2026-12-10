@@ -212,4 +212,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.InputManager = InputManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

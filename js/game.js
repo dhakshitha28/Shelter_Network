@@ -924,4 +924,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.Game = Game;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
