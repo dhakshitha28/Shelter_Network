@@ -10,14 +10,14 @@
 
     const AUDIO_ASSET_PATHS = Object.freeze({
         music: {
-            menu: 'assets/audio/music/menu_theme.mp3',
-            exploration: 'assets/audio/music/level1_calm.mp3',
-            tense: 'assets/audio/music/level2_tense.mp3',
-            rescue: 'assets/audio/music/level3_rescue.mp3',
-            storm: 'assets/audio/music/level4_storm.mp3',
-            ultimate: 'assets/audio/music/level5_ultimate.mp3',
-            victory: 'assets/audio/music/victory_theme.mp3',
-            gameover: 'assets/audio/music/gameover_theme.mp3'
+            menu: 'assets/audio/music/menu_theme.wav',
+            exploration: 'assets/audio/music/level1_calm.wav',
+            tense: 'assets/audio/music/level2_tense.wav',
+            rescue: 'assets/audio/music/level3_rescue.wav',
+            storm: 'assets/audio/music/level4_storm.wav',
+            ultimate: 'assets/audio/music/level5_ultimate.wav',
+            victory: 'assets/audio/music/victory_theme.wav',
+            gameover: 'assets/audio/music/gameover_theme.wav'
         },
         environment: {
             light_rain: 'assets/audio/environment/light_rain.wav',
