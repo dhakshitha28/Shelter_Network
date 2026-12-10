@@ -49,27 +49,10 @@ function createMemoryStorage() {
 
 function createMockContext2D() {
     const gradient = { addColorStop() {} };
-    return {
-        save() {},
-        restore() {},
-        scale() {},
-        translate() {},
-        rotate() {},
-        beginPath() {},
-        closePath() {},
-        moveTo() {},
-        lineTo() {},
-        arc() {},
-        rect() {},
-        roundRect() {},
-        fillRect() {},
-        strokeRect() {},
-        fill() {},
-        stroke() {},
-        fillText() {},
-        setLineDash() {},
+    const base = {
         createRadialGradient() { return gradient; },
         createLinearGradient() { return gradient; },
+        measureText(txt) { return { width: String(txt || '').length * 8 }; },
         fillStyle: '',
         strokeStyle: '',
         lineWidth: 1,
@@ -77,8 +60,16 @@ function createMockContext2D() {
         lineDashOffset: 0,
         font: '',
         textAlign: 'left',
-        textBaseline: 'alphabetic'
+        textBaseline: 'alphabetic',
+        shadowColor: '',
+        shadowBlur: 0
     };
+    return new Proxy(base, {
+        get(target, prop) {
+            if (prop in target) return target[prop];
+            return () => {};
+        }
+    });
 }
 
 function createMockCanvas(width = 1280, height = 720) {
