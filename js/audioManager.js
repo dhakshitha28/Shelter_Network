@@ -20,11 +20,11 @@
             gameover: 'assets/audio/music/gameover_theme.mp3'
         },
         environment: {
-            light_rain: 'assets/audio/environment/light_rain.mp3',
-            moderate_rain: 'assets/audio/environment/moderate_rain.mp3',
-            water_current: 'assets/audio/environment/water_current.mp3',
-            heavy_storm: 'assets/audio/environment/heavy_storm.mp3',
-            cataclysm: 'assets/audio/environment/cataclysm_storm.mp3'
+            light_rain: 'assets/audio/environment/light_rain.wav',
+            moderate_rain: 'assets/audio/environment/moderate_rain.wav',
+            water_current: 'assets/audio/environment/water_current.wav',
+            heavy_storm: 'assets/audio/environment/heavy_storm.wav',
+            cataclysm: 'assets/audio/environment/cataclysm_storm.wav'
         },
         sfx: {
             shelter_select: 'assets/audio/sfx/shelter_select.wav',
