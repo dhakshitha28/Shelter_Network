@@ -362,6 +362,10 @@
             this.lastFailureReason = '';
             this.timerManager.startTimer();
             this.setState(this.states.PLAYING);
+            if (this.audioManager && restarted.audioConfig) {
+                this.audioManager.playMusic(restarted.audioConfig.musicTrack);
+                this.audioManager.playAmbience(restarted.audioConfig.ambienceTrack);
+            }
             if (this.hudManager) this.hudManager.resetHUD();
             this._emitHudUpdate();
             return true;
