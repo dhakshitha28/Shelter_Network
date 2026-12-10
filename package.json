@@ -1,0 +1,21 @@
+{
+  "name": "shelter-network",
+  "version": "0.17.1",
+  "description": "G0668 - Shelter Network: 2D Survival Network HTML5 Canvas Game",
+  "main": "js/main.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "generate:audio": "node scripts/generate-audio-assets.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "game",
+    "survival",
+    "2d-game",
+    "javascript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
