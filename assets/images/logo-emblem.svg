@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1016" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#bgGlow)"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.28" stroke-dasharray="6 6"/>
+  <circle cx="120" cy="120" r="64" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-opacity="0.25"/>
+  <path d="M58 148 L120 74 L182 148 Z" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M58 148 Q120 120 182 148" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="58" cy="148" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+  <circle cx="120" cy="74" r="11" fill="#0f172a" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="182" cy="148" r="11" fill="#0f172a" stroke="#22c55e" stroke-width="4"/>
+  <text x="120" y="198" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="3">G0668</text>
+</svg>
