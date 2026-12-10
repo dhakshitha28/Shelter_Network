@@ -45,3 +45,68 @@
   - `PERFECT_NETWORK` – Complete a level with zero penalties.
   - `ULTIMATE_SURVIVOR` – Complete Level 5.
   - `SHELTER_CHAMPION` – Complete all five sectors.
+
+## Project Structure
+
+```text
+Shelter_Network/
+├── index.html                  # Game shell, menus, settings, HUD & modals
+├── style.css                   # Responsive dark tactical UI & animations
+├── package.json                # Node test & audio generator scripts
+├── assets/
+│   ├── audio/
+│   │   ├── environment/        # 5 environmental ambience WAV loops
+│   │   ├── music/              # 8 menu, sector, victory, and game-over WAV themes
+│   │   ├── sfx/                # 15 gameplay, alert, and progression WAV effects
+│   │   └── ui/                 # UI click WAV sound
+│   └── images/                 # SVG favicon, emblem, shelter, hazard, and preview assets
+├── js/
+│   ├── config.js               # Global config, colors, states, and 5-level definitions
+│   ├── inputManager.js         # Pointer & keyboard tracking in logical 1280x720 space
+│   ├── levelManager.js         # Runtime level cloning and lifecycle
+│   ├── levelProgressionManager.js # Campaign unlocks, best scores, stars & persistence
+│   ├── scoreManager.js         # Scoring breakdown, stars & achievement evaluation
+│   ├── audioManager.js         # HTML5 Audio + Web Audio synthesis & settings
+│   ├── hudManager.js           # Real-time HUD updates & notification queue
+│   ├── menuManager.js          # Main menu, level select, settings & tutorial panels
+│   ├── shelter.js              # Shelter entity (cabin, emergency, safe-zone)
+│   ├── shelterManager.js       # Shelter registry, clamping, hover & selection
+│   ├── obstacle.js             # 8 obstacle types including moving barriers
+│   ├── obstacleManager.js      # Obstacle lifecycle and collision queries
+│   ├── hazardManager.js        # Storm zones, water currents, floods & debris spawner
+│   ├── challengeManager.js     # Survival objectives, attempt limits & rescue deadlines
+│   ├── collisionManager.js     # AABB, circle, point, segment & path collision engine
+│   ├── connectionManager.js    # Shelter link validation & BFS network reachability
+│   ├── pathManager.js          # Interactive path drawing & crossing validation
+│   ├── timerManager.js         # Countdown timer, alert thresholds & speed scaling
+│   ├── player.js               # Operator movement & pointer-to-shelter interaction
+│   ├── game.js                 # Core game loop, state machine & canvas renderer
+│   └── main.js                 # DOM wiring & bootstrap
+├── scripts/
+│   └── generate-audio-assets.js # Deterministic 16-bit PCM WAV asset generator
+└── tests/
+    ├── helpers/loadModules.js  # Node VM test loader & mock Canvas/storage helpers
+    └── *.test.js               # 14 unit and end-to-end simulation test suites
+```
+
+## Running Locally
+
+Open `index.html` directly in a modern browser or serve the project directory with any static file server:
+
+```bash
+npx serve .
+```
+
+## Running Tests
+
+Requires Node.js 18+:
+
+```bash
+npm test
+```
+
+To regenerate all 29 WAV audio assets under `assets/audio/`:
+
+```bash
+npm run generate:audio
+```
