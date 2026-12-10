@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G0668 – Shelter Network</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js/config.js"></script>
+    <script defer src="js/inputManager.js"></script>
+    <script defer src="js/levelManager.js"></script>
+    <script defer src="js/levelProgressionManager.js"></script>
+    <script defer src="js/scoreManager.js"></script>
+    <script defer src="js/audioManager.js"></script>
+    <script defer src="js/hudManager.js"></script>
+    <script defer src="js/menuManager.js"></script>
+    <script defer src="js/shelter.js"></script>
+    <script defer src="js/shelterManager.js"></script>
+    <script defer src="js/obstacle.js"></script>
+    <script defer src="js/obstacleManager.js"></script>
+    <script defer src="js/hazardManager.js"></script>
+    <script defer src="js/challengeManager.js"></script>
+    <script defer src="js/collisionManager.js"></script>
+    <script defer src="js/connectionManager.js"></script>
+    <script defer src="js/pathManager.js"></script>
+    <script defer src="js/timerManager.js"></script>
+    <script defer src="js/player.js"></script>
+    <script defer src="js/game.js"></script>
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+    <main class="game-shell">
+        <div class="stage-container">
+            <canvas id="game-canvas" aria-label="Shelter Network Game Canvas"></canvas>
+
+            <!-- Initial Game Screen & Sub-Menus (Phase 17) -->
+            <section id="menu-screen" class="overlay-screen" aria-label="Main Menu">
+                <header class="hero-header">
+                    <div class="badge-row">
+                        <span class="game-code">G0668</span>
+                        <span class="phase-tag">2D SURVIVAL NETWORK</span>
+                    </div>
+                    <h1 class="game-title">SHELTER NETWORK</h1>
+                    <p class="game-tagline">SURVIVE THE STORM. CONNECT THE SHELTERS.</p>
+                </header>
+
+                <!-- Main Menu Navigation Panel -->
+                <div id="main-menu-panel" class="main-menu-panel">
+                    <div class="main-menu-buttons">
+                        <button id="btn-play-game" class="btn-primary" type="button">PLAY GAME</button>
+                        <button id="btn-continue" class="btn-menu" type="button">CONTINUE</button>
+                        <button id="btn-level-select" class="btn-menu" type="button">LEVEL SELECT</button>
+                        <button id="btn-settings" class="btn-menu" type="button">SETTINGS</button>
+                        <button id="btn-achievements" class="btn-menu" type="button">ACHIEVEMENTS</button>
+                        <button id="btn-how-to-play" class="btn-menu" type="button">HOW TO PLAY</button>
+                    </div>
+                </div>
+
+                <!-- Level Selection Panel -->
+                <section id="level-select-panel" class="sub-panel hidden" aria-label="Five-Level Sector Structure">
+                    <div class="campaign-bar">
+                        <span id="campaign-progress-text" class="section-label">CAMPAIGN PROGRESS: 0% • TOTAL SCORE: 0</span>
+                        <div class="campaign-track">
+                            <div id="campaign-progress-fill" class="campaign-fill"></div>
+                        </div>
+                    </div>
+                    <div id="level-cards" class="level-cards"></div>
+                    <footer class="menu-actions">
+                        <div id="selected-level-info" class="selected-info">
+                            Selected: <strong>LVL 01 – FIRST CONNECTION</strong>
+                        </div>
+                        <div class="menu-btn-row">
+                            <button id="play-btn" class="btn-primary" type="button">PLAY SECTOR</button>
+                            <button id="reset-progress-btn" class="btn-secondary" type="button">RESET PROGRESS</button>
+                            <button class="btn-secondary menu-back-btn" type="button">BACK</button>
+                        </div>
+                    </footer>
+                </section>
+
+                <!-- Achievements Panel -->
+                <section id="achievements-panel" class="sub-panel hidden" aria-label="Achievements">
+                    <div id="achievements-summary" class="section-label">0 / 7 ACHIEVEMENTS UNLOCKED</div>
+                    <div id="achievements-list" class="achievements-list"></div>
+                    <div class="menu-btn-row">
+                        <button class="btn-secondary menu-back-btn" type="button">BACK TO MENU</button>
+                    </div>
+                </section>
+
+                <!-- How To Play Panel -->
+                <section id="how-to-play-panel" class="sub-panel hidden" aria-label="How To Play">
+                    <div class="section-label">SURVIVAL FIELD MANUAL</div>
+                    <div class="tutorial-grid">
+                        <div class="tutorial-card">
+                            <h3>1. SELECT &amp; DRAW PATHS</h3>
+                            <p>Click a starting shelter and drag (or click) to a destination shelter to establish a lifeline.</p>
+                        </div>
+                        <div class="tutorial-card">
+                            <h3>2. AVOID OBSTACLES &amp; HAZARDS</h3>
+                            <p>Route around rocks, trees, flooded areas, moving barriers, and storm zones. Moving hazards sever active links.</p>
+                        </div>
+                        <div class="tutorial-card">
+                            <h3>3. RESCUE &amp; TIMER</h3>
+                            <p>Connect all target shelters before the countdown expires. Watch emergency rescue deadlines in Levels 3 &amp; 5.</p>
+                        </div>
+                        <div class="tutorial-card">
+                            <h3>4. SCORE &amp; STARS</h3>
+                            <p>Earn points for clean links, fast completion, hazard survival, and challenges to unlock 3-Star ratings and achievements.</p>
+                        </div>
+                    </div>
+                    <div class="menu-btn-row">
+                        <button class="btn-secondary menu-back-btn" type="button">BACK TO MENU</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Settings Modal (accessible from Main Menu & Pause Menu) -->
+            <section id="settings-screen" class="state-modal hidden" aria-label="Settings">
+                <div class="modal-card settings-card">
+                    <div class="modal-badge">SYSTEM CONFIGURATION</div>
+                    <h2 class="modal-title">SETTINGS</h2>
+
+                    <div class="settings-groups">
+                        <div class="settings-group">
+                            <h3>AUDIO</h3>
+                            <label class="setting-row">
+                                <span>Master Volume</span>
+                                <input id="setting-master-vol" type="range" min="0" max="100" value="80">
+                                <span id="setting-master-val" class="setting-val">80%</span>
+                            </label>
+                            <label class="setting-row">
+                                <span>Music Volume</span>
+                                <input id="setting-music-vol" type="range" min="0" max="100" value="55">
+                                <span id="setting-music-val" class="setting-val">55%</span>
+                            </label>
+                            <label class="setting-row">
+                                <span>SFX Volume</span>
+                                <input id="setting-sfx-vol" type="range" min="0" max="100" value="85">
+                                <span id="setting-sfx-val" class="setting-val">85%</span>
+                            </label>
+                            <label class="setting-row">
+                                <span>Mute Audio</span>
+                                <input id="setting-mute" type="checkbox">
+                            </label>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>DISPLAY &amp; GAMEPLAY</h3>
+                            <label class="setting-row">
+                                <span>Visual Effects</span>
+                                <input id="setting-vfx" type="checkbox" checked>
+                            </label>
+                            <label class="setting-row">
+                                <span>Graphics Quality</span>
+                                <select id="setting-quality" class="setting-select">
+                                    <option value="high">High (HiDPI)</option>
+                                    <option value="standard">Standard</option>
+                                </select>
+                            </label>
+                            <div class="setting-row">
+                                <span>Display Mode</span>
+                                <button id="setting-fullscreen-btn" class="btn-secondary" type="button">TOGGLE FULLSCREEN</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn-primary menu-back-btn" type="button">SAVE &amp; BACK</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level Introduction & Loading Transition Overlay -->
+            <section id="intro-overlay" class="state-modal hidden" aria-label="Level Introduction">
+                <div class="modal-card intro-card">
+                    <div id="intro-code" class="modal-badge">SECTOR 01</div>
+                    <h2 id="intro-title" class="modal-title">FIRST CONNECTION</h2>
+                    <p id="intro-desc" class="modal-message"></p>
+                    <div id="intro-objectives" class="intro-objectives"></div>
+                    <div class="intro-loading-track">
+                        <div class="intro-loading-bar"></div>
+                    </div>
+                    <button id="intro-skip-btn" class="btn-secondary" type="button">DEPLOY NOW</button>
+                </div>
+            </section>
+
+            <!-- Active Level HUD (Phase 15 Professional HUD) -->
+            <section id="hud-overlay" class="hud-overlay hidden" aria-label="Game HUD">
+                <div class="hud-top-bar">
+                    <div class="hud-left">
+                        <span class="hud-brand">SHELTER NETWORK</span>
+                        <span id="hud-level-code" class="hud-code">LVL 01</span>
+                        <span id="hud-level-name" class="hud-name">FIRST CONNECTION</span>
+                    </div>
+                    <div class="hud-center-group">
+                        <div class="hud-score-box">
+                            <span class="score-label">SCORE</span>
+                            <span id="hud-score-value" class="score-value">0</span>
+                            <span id="hud-score-delta" class="score-delta"></span>
+                        </div>
+                        <div id="hud-timer" class="hud-timer timer-normal" aria-live="polite">
+                            <span id="hud-survival-badge" class="survival-badge">CALM NIGHT</span>
+                            <span id="hud-timer-value" class="timer-value">02:00</span>
+                            <div class="timer-bar-track">
+                                <div id="hud-timer-bar" class="timer-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hud-right">
+                        <button id="mute-btn" class="btn-secondary" type="button">AUDIO: ON</button>
+                        <button id="restart-btn" class="btn-secondary" type="button">RESTART</button>
+                        <button id="pause-btn" class="btn-secondary" type="button">PAUSE</button>
+                        <button id="menu-btn" class="btn-secondary" type="button">MENU</button>
+                    </div>
+                </div>
+
+                <div id="hud-notifications" class="hud-notifications" aria-live="polite"></div>
+
+                <div class="hud-bottom-bar">
+                    <div class="hud-panel">
+                        <span class="panel-label">SHELTERS</span>
+                        <span id="hud-shelter-status" class="panel-value">SHELTERS: 0/2</span>
+                    </div>
+                    <div class="hud-panel">
+                        <span class="panel-label">CONNECTION</span>
+                        <span id="hud-connection-status" class="panel-value">LINKS: 0/1</span>
+                    </div>
+                    <div id="hud-hazard-panel" class="hud-panel panel-safe">
+                        <span class="panel-label">HAZARDS</span>
+                        <span id="hud-hazard-status" class="panel-value">[SAFE] SECTOR CLEAR</span>
+                    </div>
+                    <div class="hud-panel">
+                        <span id="hud-level-progress" class="panel-label">SECTOR 1/5</span>
+                        <span id="hud-challenge-status" class="panel-value">OBJ 0/2</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- State Modal Overlay (PAUSED / LEVEL_COMPLETE / GAME_OVER / VICTORY) -->
+            <section id="state-modal" class="state-modal hidden" aria-label="Game State Overlay">
+                <div class="modal-card">
+                    <div id="modal-badge" class="modal-badge">SYSTEM PAUSED</div>
+                    <h2 id="modal-title" class="modal-title">SECTOR PAUSED</h2>
+                    <p id="modal-message" class="modal-message">
+                        Simulation suspended. Resume operations or restart the current sector.
+                    </p>
+                    <div id="modal-rewards" class="modal-rewards hidden"></div>
+                    <div class="modal-actions">
+                        <button id="modal-primary-btn" class="btn-primary" type="button">RESUME</button>
+                        <button id="modal-restart-btn" class="btn-secondary" type="button">RESTART LEVEL</button>
+                        <button id="modal-settings-btn" class="btn-secondary hidden" type="button">SETTINGS</button>
+                        <button id="modal-menu-btn" class="btn-secondary" type="button">MAIN MENU</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
