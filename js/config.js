@@ -20,7 +20,7 @@
         GAME_ID: 'G0668',
         TITLE: 'SHELTER NETWORK',
         SUBTITLE: '2D SURVIVAL CONNECTION SYSTEM',
-        VERSION: '0.17.0-phase17',
+        VERSION: '0.17.1',
         LOGICAL_WIDTH: 1280,
         LOGICAL_HEIGHT: 720,
         PLAYFIELD_PADDING: 56,

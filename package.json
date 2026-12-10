@@ -15,6 +15,10 @@
     "javascript"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dhakshitha28/Shelter_Network.git"
+  },
   "engines": {
     "node": ">=18.0.0"
   }
