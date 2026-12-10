@@ -87,6 +87,8 @@
             this.isMusicPlaying = false;
             this.isMusicPaused = false;
             this.currentAmbienceName = null;
+            this._musicAudio = null;
+            this._ambienceAudio = null;
             this.lastPlayedAt = new Map();
             this.lastError = null;
             this._activeOscillators = new Set();
@@ -183,19 +185,81 @@
             return Math.max(0, Math.min(1, master * ch));
         }
 
+        _createAudioElement(src, loop = false, volume = 0.5) {
+            if (typeof global.Audio !== 'function' || !src) return null;
+            try {
+                const audio = new global.Audio(src);
+                audio.loop = loop;
+                audio.volume = Math.max(0, Math.min(1, volume));
+                return audio;
+            } catch (err) {
+                this.handleAudioError(err);
+                return null;
+            }
+        }
+
+        _syncChannelVolumes() {
+            const musicGain = this._getEffectiveGain('music');
+            if (this._musicAudio) {
+                this._musicAudio.volume = Math.max(0, Math.min(1, musicGain * 0.65));
+            }
+            if (this._ambienceAudio) {
+                const sfxGain = this._getEffectiveGain('sfx');
+                this._ambienceAudio.volume = Math.max(0, Math.min(1, sfxGain * 0.45));
+            }
+        }
+
+        _safePlayElement(audio) {
+            if (!audio || typeof audio.play !== 'function') return;
+            try {
+                const res = audio.play();
+                if (res && typeof res.catch === 'function') {
+                    res.catch(() => {});
+                }
+            } catch (err) {
+                this.handleAudioError(err);
+            }
+        }
+
         playMusic(trackName) {
             if (!trackName || !this.assets.music[trackName]) return false;
             if (this.currentMusicName === trackName && this.isMusicPlaying && !this.isMusicPaused) {
                 return true;
             }
 
+            if (this._musicAudio && this.currentMusicName !== trackName) {
+                this._musicAudio.pause();
+                this._musicAudio = null;
+            }
+
             this.currentMusicName = trackName;
             this.isMusicPlaying = true;
             this.isMusicPaused = false;
+
+            if (!this._musicAudio) {
+                this._musicAudio = this._createAudioElement(
+                    this.assets.music[trackName],
+                    true,
+                    this._getEffectiveGain('music') * 0.65
+                );
+            }
+            this._syncChannelVolumes();
+            if (this.isUnlocked && !this.settings.muted && this.settings.enabled) {
+                this._safePlayElement(this._musicAudio);
+            }
             return true;
         }
 
         stopMusic() {
+            if (this._musicAudio) {
+                try {
+                    this._musicAudio.pause();
+                    this._musicAudio.currentTime = 0;
+                } catch (_err) {
+                    // Ignore audio element reset errors
+                }
+                this._musicAudio = null;
+            }
             this.currentMusicName = null;
             this.isMusicPlaying = false;
             this.isMusicPaused = false;
@@ -204,23 +268,57 @@
         pauseMusic() {
             if (!this.isMusicPlaying) return;
             this.isMusicPaused = true;
+            if (this._musicAudio) {
+                try {
+                    this._musicAudio.pause();
+                } catch (_err) {
+                    // Ignore pause errors
+                }
+            }
         }
 
         resumeMusic() {
             if (!this.isMusicPlaying) return;
             this.isMusicPaused = false;
+            this._syncChannelVolumes();
+            if (this._musicAudio && this.isUnlocked && !this.settings.muted && this.settings.enabled) {
+                this._safePlayElement(this._musicAudio);
+            }
         }
 
         playAmbience(ambienceName) {
             if (!ambienceName || !this.assets.environment[ambienceName]) {
-                this.currentAmbienceName = null;
+                this.stopAmbience();
                 return false;
             }
+            if (this.currentAmbienceName === ambienceName && this._ambienceAudio) {
+                return true;
+            }
+
+            this.stopAmbience();
             this.currentAmbienceName = ambienceName;
+            this._ambienceAudio = this._createAudioElement(
+                this.assets.environment[ambienceName],
+                true,
+                this._getEffectiveGain('sfx') * 0.45
+            );
+            this._syncChannelVolumes();
+            if (this.isUnlocked && !this.settings.muted && this.settings.enabled) {
+                this._safePlayElement(this._ambienceAudio);
+            }
             return true;
         }
 
         stopAmbience() {
+            if (this._ambienceAudio) {
+                try {
+                    this._ambienceAudio.pause();
+                    this._ambienceAudio.currentTime = 0;
+                } catch (_err) {
+                    // Ignore ambience reset errors
+                }
+                this._ambienceAudio = null;
+            }
             this.currentAmbienceName = null;
         }
 
@@ -290,27 +388,38 @@
 
         setMasterVolume(value) {
             this.settings.masterVolume = this._clampVolume(value);
+            this._syncChannelVolumes();
             this._saveSettings();
         }
 
         setMusicVolume(value) {
             this.settings.musicVolume = this._clampVolume(value);
+            this._syncChannelVolumes();
             this._saveSettings();
         }
 
         setSFXVolume(value) {
             this.settings.sfxVolume = this._clampVolume(value);
+            this._syncChannelVolumes();
             this._saveSettings();
         }
 
         muteAudio() {
             this.settings.muted = true;
             this.stopSound();
+            this._syncChannelVolumes();
             this._saveSettings();
         }
 
         unmuteAudio() {
             this.settings.muted = false;
+            this._syncChannelVolumes();
+            if (this.isMusicPlaying && !this.isMusicPaused && this._musicAudio && this.isUnlocked) {
+                this._safePlayElement(this._musicAudio);
+            }
+            if (this.currentAmbienceName && this._ambienceAudio && this.isUnlocked) {
+                this._safePlayElement(this._ambienceAudio);
+            }
             this._saveSettings();
         }
 
