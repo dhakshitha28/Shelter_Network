@@ -261,4 +261,4 @@
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.ACHIEVEMENTS = ACHIEVEMENTS;
     global.ShelterNetwork.ScoreManager = ScoreManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

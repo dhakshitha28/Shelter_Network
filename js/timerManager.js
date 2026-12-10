@@ -146,4 +146,4 @@
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.TIMER_STATES = TIMER_STATES;
     global.ShelterNetwork.TimerManager = TimerManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

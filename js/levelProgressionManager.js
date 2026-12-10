@@ -340,4 +340,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.LevelProgressionManager = LevelProgressionManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

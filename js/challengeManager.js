@@ -267,4 +267,4 @@
     global.ShelterNetwork.CHALLENGE_TYPES = CHALLENGE_TYPES;
     global.ShelterNetwork.CHALLENGE_STATUS = CHALLENGE_STATUS;
     global.ShelterNetwork.ChallengeManager = ChallengeManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

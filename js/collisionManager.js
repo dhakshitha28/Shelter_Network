@@ -289,4 +289,4 @@
 
     global.ShelterNetwork = global.ShelterNetwork || {};
     global.ShelterNetwork.CollisionManager = CollisionManager;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

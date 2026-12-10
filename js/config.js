@@ -324,4 +324,4 @@
     global.ShelterNetwork.GAME_CONFIG = GAME_CONFIG;
     global.ShelterNetwork.COLORS = COLORS;
     global.ShelterNetwork.LEVEL_CONFIGS = LEVEL_CONFIGS;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
