@@ -233,8 +233,13 @@
             if (levelId === 5) {
                 tryUnlock(ACHIEVEMENTS.ULTIMATE_SURVIVOR);
             }
-            if (this.progressionManager && this.progressionManager.state.completedLevels.length >= 4 && levelId === 5) {
-                tryUnlock(ACHIEVEMENTS.SHELTER_CHAMPION);
+            if (this.progressionManager) {
+                const completedSet = new Set(this.progressionManager.state.completedLevels);
+                completedSet.add(levelId);
+                const totalLevels = this.progressionManager.totalLevels || 5;
+                if (completedSet.size >= totalLevels) {
+                    tryUnlock(ACHIEVEMENTS.SHELTER_CHAMPION);
+                }
             }
 
             return unlockedNow;
