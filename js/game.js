@@ -616,6 +616,12 @@
                         this.connectionManager.removeConnection(conn.id);
                         this.connectionManager._setFeedback('LINK SEVERED BY MOVING HAZARD', 2.0);
                         this.scoreManager.recordConnectionPenalty('LINK SEVERED', `SEVERED-${conn.id}`);
+                        if (this.audioManager) {
+                            this.audioManager.playSound('hazard_warning');
+                        }
+                        if (this.hudManager) {
+                            this.hudManager.showNotification('Link severed by moving hazard!', 'danger', 2.4);
+                        }
                     }
                 }
             }
