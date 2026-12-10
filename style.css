@@ -951,6 +951,11 @@ body {
         gap: 16px;
     }
 
+    .hud-top-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .hud-brand,
     .hud-center {
         display: none;
@@ -964,5 +969,27 @@ body {
 @media (max-width: 560px) {
     .level-cards {
         grid-template-columns: 1fr;
+    }
+
+    .tutorial-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Keyboard Focus Accessibility & Reduced Motion */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
